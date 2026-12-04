@@ -1,0 +1,19 @@
+OPENSSH – SZERVER KONFIGURÁCIÓ
+Fájl: /etc/ssh/sshd_config
+Példa:
+    PubkeyAuthentication yes
+    PermitRootLogin no
+    PasswordAuthentication no
+    X11Forwarding no
+A PasswordAuthentication no csak a kulcsos belépés sikeres tesztje után
+kapcsolható be. Ellenőrzés/újratöltés:
+    sudo sshd -t
+    sudo systemctl reload ssh
+
+Kliens ~/.ssh/config példa:
+    Host teszt-szerver
+        HostName 192.0.2.10
+        User felhasznalo
+        IdentityFile ~/.ssh/id_ed25519
+        Port 22
+A cím és felhasználónév példa.

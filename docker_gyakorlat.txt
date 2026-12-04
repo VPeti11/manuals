@@ -1,0 +1,19 @@
+12. DOCKER GYAKORLAT
+
+Image: futtatható környezet sablonja, rétegekkel.
+Container: image alapján létrehozott, futó vagy leállított példány.
+
+Példák:
+  docker image ls
+  docker pull hello-world
+  docker container run hello-world
+  docker ps
+  docker ps -a
+  docker container ls
+  docker stop kontener
+  docker rm kontener
+  docker rmi image
+
+A docker container run hello-world szükség esetén letölti az image-et,
+létrehoz egy konténert, lefuttatja, majd a program befejeződik.
+A docker ps alapértelmezésben a futó konténereket mutatja.

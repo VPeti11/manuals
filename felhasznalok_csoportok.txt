@@ -1,0 +1,27 @@
+3. FELHASZNÁLÓK ÉS CSOPORTOK
+
+Hasznos parancsok:
+  whoami
+  id
+  id felhasznalo
+  getent passwd
+  getent group
+  groups
+  groups felhasznalo
+  getent passwd | wc -l
+  getent group | wc -l
+
+Felhasználó létrehozása:
+  sudo useradd -m -s /bin/bash anna
+  sudo passwd anna
+  sudo usermod -aG sudo anna
+
+Csoport:
+  sudo groupadd projekt
+  sudo usermod -aG projekt anna
+  sudo gpasswd -d anna projekt
+
+A /etc/passwd mezői kettősponttal elválasztottak; a 4. mező a numerikus
+elsődleges csoportazonosító (GID), az 7. mező a bejelentkezési shell.
+A /etc/group a csoportokat és taglistáikat tartalmazza.
+Az elsődleges csoportot az id vagy getent passwd kimenetéből lehet azonosítani.

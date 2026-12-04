@@ -1,0 +1,17 @@
+GIT – FELHASZNÁLÓI KONFIGURÁCIÓ
+Globális fájl: ~/.gitconfig
+Beállítás parancsokkal:
+    git config --global user.name "Sajat Nev"
+    git config --global user.email "sajat@example.com"
+    git config --global init.defaultBranch main
+    git config --global core.editor vi
+Fájl tartalma közelítőleg:
+    [user]
+        name = Sajat Nev
+        email = sajat@example.com
+    [init]
+        defaultBranch = main
+    [core]
+        editor = vi
+Ellenőrzés: git config --global --list
+Titkot/token-t ne tárolj a Git konfigurációban.

@@ -1,0 +1,25 @@
+8. PYTHON ALAPOK
+
+Futtatás:
+  python3 program.py
+  python3 -c 'print("Hello")'
+
+Alapok:
+  nev = "Anna"
+  szam = 5
+  print(nev, szam)
+  if szam > 3:
+      print("nagyobb")
+  for i in range(3):
+      print(i)
+
+Fájl olvasása:
+  with open("adat.txt", encoding="utf-8") as f:
+      tartalom = f.read()
+
+Lista:
+  elemek = [1, 2, 3]
+  print(len(elemek))
+
+Behúzás (indentáció) szintaktikai jelentőségű. A Python 3 az ajánlott.
+A program kimenete a teljes kódtól, bemenettől és futtatási környezettől függ.

@@ -1,0 +1,17 @@
+4. JELSZÓ ÉS LEJÁRAT
+
+Jelszó beállítása:
+  passwd
+  sudo passwd anna
+
+Jelszóöregedési adatok:
+  chage -l anna
+
+Példák:
+  sudo chage -M 90 anna       # maximális érvényesség 90 nap
+  sudo chage -m 1 anna        # minimális napok két módosítás között
+  sudo chage -W 7 anna        # figyelmeztetés 7 nappal előtte
+  sudo chage -E 2027-01-31 anna  # fiók lejárati dátuma
+
+A -M a jelszó maximális korát, az -E a fiók lejáratát szabályozza.
+A chage -l megjeleníti az aktuális beállításokat.

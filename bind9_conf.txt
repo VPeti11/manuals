@@ -1,0 +1,54 @@
+BIND9 – ELSŐDLEGES DNS-ZÓNA MINTA
+/etc/bind/named.conf.local:
+    zone "pelda.test" {
+        type primary;
+        file "/etc/bind/db.pelda.test";
+    };
+
+/etc/bind/db.pelda.test:
+    $TTL 86400
+    @ IN SOA ns1.pelda.test. admin.pelda.test. (
+        2026112701
+        3600
+        900
+        604800
+        86400 )
+    @ IN NS ns1.pelda.test.
+    ns1 IN A 192.0.2.53
+    www IN A 192.0.2.80
+
+/etc/bind/named.conf.options
+
+acl goodclients {
+    192.168.20.0/24;
+    10.0.0.0/24;
+    localhost;
+    localnets;
+};
+options {
+        directory "/var/cache/bind";
+
+        dnssec-enable yes;
+        dnssec-validation yes;
+
+        recursion yes;
+        allow-query { goodclients; };
+
+        forwarders {
+                1.1.1.1;
+                8.8.4.4;
+        };
+
+        forward only;
+
+        auth-nxdomain no;    # conform to RFC1035
+        listen-on-v6 { any; };
+};
+
+
+Minden zónamódosításkor növeld a serial értéket. A név és IP-címek minták.
+Ellenőrzés:
+    sudo named-checkconf
+    sudo named-checkzone pelda.test /etc/bind/db.pelda.test
+    sudo systemctl reload bind9
+Ne engedélyezz nyílt rekurziót az internet felé.

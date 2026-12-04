@@ -1,0 +1,25 @@
+SZTEGANOGRÁFIA – ADAT ELREJTÉSE KÉPBEN
+========================================
+A szteganográfia egy adat létezését rejti el egy hordozófájlban. Nem azonos
+a titkosítással: érzékeny adatnál előbb GPG-vel titkosítsd a fájlt.
+
+Telepítés:
+    sudo apt update
+    sudo apt install steghide
+
+Elrejtés JPEG hordozóba:
+    steghide embed -ef titok.txt -cf kep.jpg
+A program jelszót kér. Használj erős, egyedi jelszót.
+
+Kinyerés:
+    steghide extract -sf kep.jpg
+Add meg a beágyazáskor használt jelszót.
+
+Információ a hordozóról:
+    steghide info kep.jpg
+
+A steghide jellemzően JPEG, BMP, WAV és AU formátumokat támogat. Képtömörítés,
+átméretezés vagy szerkesztés tönkreteheti a rejtett adatot. A módszer nem
+garantálja, hogy az adat nem fedezhető fel; a kép mérete is korlátozza az
+elrejthető tartalmat.
+Forrás: https://vitux.com/how-to-hide-confidential-files-in-images-on-debian-using-steganography/

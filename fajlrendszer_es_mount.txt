@@ -1,0 +1,16 @@
+16. FÁJLRENDSZER ÉS MOUNT
+
+  lsblk -f
+  blkid
+  df -h
+  du -sh konyvtar
+  mount
+  findmnt
+  sudo mount /dev/sdb1 /mnt/adat
+  sudo umount /mnt/adat
+
+A csatolási pont egy könyvtár, amelyen keresztül a fájlrendszer elérhető.
+Az /etc/fstab tartós csatolási beállításokat tartalmaz.
+Hálózati megosztás (például SMB/CIFS) csatolásához cifs-utils csomag
+és megfelelő hitelesítés szükséges. Jelszót ne írjunk parancssorba,
+ha az előzményekben vagy folyamatlistában láthatóvá válhat.

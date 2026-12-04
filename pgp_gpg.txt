@@ -1,0 +1,41 @@
+GPG / PGP – ASZIMMETRIKUS TITKOSÍTÁS
+======================================
+A GnuPG nyilvános kulcsú titkosítást és digitális aláírást biztosít. A címzett
+nyilvános kulcsával titkosítunk; visszafejteni a hozzá tartozó privát kulccsal
+lehet. A privát kulcsot soha ne add át másnak.
+
+Telepítés:
+    sudo apt update
+    sudo apt install gnupg
+
+Kulcspár létrehozása:
+    gpg --full-generate-key
+A varázslóban válassz kulcstípust, lejáratot, nevet és e-mail-címet; adj meg
+erős jelszót.
+
+Kulcsok listázása:
+    gpg --list-keys
+    gpg --list-secret-keys
+
+Nyilvános kulcs exportálása:
+    gpg --armor --export sajat@example.com > publikus-kulcs.asc
+Másik fél kulcsának importálása:
+    gpg --import cimzett-kulcsa.asc
+Ujjlenyomat ellenőrzése:
+    gpg --fingerprint cimzett@example.com
+Az ujjlenyomatot külön, megbízható csatornán egyeztesd a tulajdonossal.
+
+Titkosítás:
+    gpg --output titkosított.gpg --encrypt --recipient cimzett@example.com dokumentum.txt
+Visszafejtés:
+    gpg --output visszafejtett.txt --decrypt titkosított.gpg
+
+Digitális aláírás:
+    gpg --armor --detach-sign dokumentum.txt
+Ellenőrzés:
+    gpg --verify dokumentum.txt.asc dokumentum.txt
+
+Biztonság: a privát kulcsot védd, a nyilvános kulcs ujjlenyomatát hitelesítsd.
+A GPG nem törli az eredeti fájlt. A hash nem helyettesíti az aláírást.
+Forrás: https://pranabdas.github.io/linux/pgp/
+Kézikönyv: man gpg

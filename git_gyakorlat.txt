@@ -1,0 +1,22 @@
+11. GIT GYAKORLAT
+
+Alapfogalmak:
+- repository (repo): a projekt és verziótörténetének tárolója
+- commit: rögzített változtatás
+- branch: fejlesztési ág
+- remote: távoli repo hivatkozása
+- push: helyi commitok feltöltése távoli repóba
+
+Alapfolyamat:
+  git init
+  git status
+  git add fajl
+  git commit -m "Elso commit"
+  git remote add origin URL
+  git push -u origin main
+  git pull
+  git clone URL
+
+A git push nem egyszerűen fájlmásolás: a helyi commitokat továbbítja a
+beállított távoli repository-ba. A Git elosztott verziókezelő rendszer.
+A GitHub Git-repókat tároló és együttműködést segítő szolgáltatás.

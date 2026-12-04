@@ -1,0 +1,39 @@
+FELHASZNÁLÓI LEMEZKVÓTA (QUOTA)
+================================
+A quota felhasználónként vagy csoportonként korlátozza a lemezterületet és
+az inode-ok (fájlok) számát.
+
+Telepítés:
+    sudo apt update
+    sudo apt install quota
+Fájlrendszer ellenőrzése:
+    findmnt /home
+    df -hT /home
+
+A /etc/fstab megfelelő sorában az ext4 fájlrendszer opciói közé vedd fel
+az usrquota (felhasználói) és szükség esetén grpquota (csoport) opciót.
+Példa:
+    UUID=<valodi-UUID> /home ext4 defaults,usrquota,grpquota 0 2
+Az UUID-t a blkid paranccsal keresd meg. A példasort ne másold be vakon.
+
+Opciók érvényesítése karbantartási ablakban:
+    sudo mount -o remount /home
+Kvóta-adatbázis létrehozása/ellenőrzése:
+    sudo quotacheck -cum /home
+Bekapcsolás:
+    sudo quotaon -v /home
+
+Felhasználó kvótájának szerkesztése:
+    sudo edquota -u felhasznalo
+Állapot:
+    quota -u felhasznalo
+    sudo repquota -a
+
+Példa setquota:
+    sudo setquota -u felhasznalo 102400 122880 0 0 /home
+A blokk limitek KB-ban értendők: 100 MiB soft, 120 MiB hard; inode limit nincs.
+A pontos szintaxist ellenőrizd: man setquota, man edquota, man quotacheck.
+
+Figyelem: az /etc/fstab hibája indítási problémát okozhat. Módosítás előtt
+mentsd a fájlt. A quota nem biztonsági mentés.
+Forrás: https://www.digitalocean.com/community/tutorials/how-to-set-filesystem-quotas-on-debian-10

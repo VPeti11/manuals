@@ -1,0 +1,15 @@
+10. APT CSOMAGKEZELÉS (DEBIAN/UBUNTU)
+
+  sudo apt update
+  sudo apt upgrade
+  sudo apt install csomag
+  sudo apt remove csomag
+  sudo apt purge csomag
+  sudo apt autoremove
+  apt search kifejezés
+  apt show csomag
+  dpkg -l
+
+remove eltávolítja a csomagot, de konfigurációs fájlok maradhatnak.
+purge a csomaghoz tartozó rendszerkonfigurációkat is eltávolítja.
+Az update a csomaglistákat frissíti, nem végzi el önmagában a frissítést.

@@ -1,0 +1,15 @@
+13. HÁLÓZATI PARANCSOK
+
+  ip addr             # interfészek és IP-címek
+  ip route            # útválasztási tábla
+  ping cél            # elérhetőség teszt
+  ss -tulpen          # socketek, portok, folyamatok (jogosultságtól függ)
+  netstat -tulpen     # régebbi net-tools parancs
+  hostname -I         # IP-címek
+  getent hosts név    # névfeloldás
+  dig példa.hu        # DNS lekérdezés
+  resolvectl status   # systemd-resolved állapot
+
+netstat gyakori kapcsolók:
+  -t TCP, -u UDP, -l figyelő, -n numerikus, -p folyamat/PID.
+A netstat a net-tools csomag része; modern rendszereken az ss az ajánlott.

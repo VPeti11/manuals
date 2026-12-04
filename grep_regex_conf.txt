@@ -1,0 +1,8 @@
+GREP/REGEX GYORSMINTÁK
+
+^Linux$       pontosan a Linux szó egy teljes sorban
+^[0-9]+$      csak számjegyekből álló sor (grep -E)
+^[[:space:]]*$ üres vagy csak whitespace karaktereket tartalmazó sor
+error|fail    error vagy fail (grep -E)
+[a-zA-Z]      egy angol betű
+[0-9]{2,4}    2–4 számjegy (grep -E)

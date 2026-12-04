@@ -1,0 +1,24 @@
+6. GREP ÉS REGULÁRIS KIFEJEZÉSEK
+
+Alapok:
+  grep "Linux" fajl.txt
+  grep -i "linux" fajl.txt       # kis/nagybetű figyelmen kívül
+  grep -n "Linux" fajl.txt       # sorszámmal
+  grep -v "Linux" fajl.txt       # nem illeszkedő sorok
+  grep -r "minta" konyvtar
+  grep -E "alma|körte" fajl.txt  # kiterjesztett regex
+
+Gyakori regex elemek:
+  ^   sor eleje
+  $   sor vége
+  .   tetszőleges egy karakter
+  *   az előző elem nulla vagy több alkalommal
+  +   egy vagy több (grep -E)
+  ?   nulla vagy egy (grep -E)
+  []  karakterosztály
+  |   alternáció (grep -E)
+
+Pontosan a Linux szót tartalmazó teljes sor:
+  grep '^Linux$' fajl.txt
+
+A grep '^Linux$' csak azt a sort találja meg, amelynek teljes tartalma Linux.

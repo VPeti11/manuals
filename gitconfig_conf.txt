@@ -1,0 +1,6 @@
+GIT KONFIGURÁCIÓS MINTA
+
+git config --global user.name "Saját Név"
+git config --global user.email "nev@example.com"
+git config --global init.defaultBranch main
+git config --list

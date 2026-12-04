@@ -1,0 +1,34 @@
+VI SZÖVEGSZERKESZTŐ – ALAPOK
+=============================
+Indítás:
+    vi fajl.txt
+A vi normal (parancs) módban indul. Szövegbevitelhez válts beszúrási módba.
+
+Módváltás:
+    i  beszúrás a kurzor előtt
+    a  beszúrás a kurzor után
+    o  új sor nyitása
+    Esc vissza normal módba
+Normal módban mozgás: h balra, j le, k fel, l jobbra; w következő szó,
+b előző szó, 0 sor eleje, $ sor vége, gg fájl eleje, G fájl vége.
+
+Szerkesztés:
+    x   karakter törlése
+    dd  sor törlése
+    yy  sor másolása
+    p   beillesztés
+    u   visszavonás
+    Ctrl+r visszavonás visszaállítása
+
+Keresés: /kifejezes, majd Enter; n következő, N előző találat.
+Parancssor normal módból kettősponttal:
+    :w    mentés
+    :q    kilépés
+    :q!   kilépés mentés nélkül
+    :wq   mentés és kilépés
+    :25   ugrás a 25. sorra
+
+Ha elakadsz, Esc, majd :q! kilépéshez (a módosítások elvesznek).
+Konfigurációs fájl szerkesztése előtt készíts biztonsági másolatot.
+Forrás: https://www.guru99.com/the-vi-editor.html
+Kézikönyv: man vi

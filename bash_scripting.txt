@@ -1,0 +1,35 @@
+7. BASH SCRIPTING
+
+Shebang:
+  #!/bin/bash
+
+Futtatás:
+  chmod +x script.sh
+  ./script.sh
+vagy:
+  bash script.sh
+
+Változók és paraméterek:
+  nev="Anna"
+  echo "$nev"
+  echo "$0"   # script neve
+  echo "$1"   # első paraméter
+  echo "$#"   # paraméterek száma
+  echo "$@"   # összes paraméter
+
+Feltétel:
+  if [ -f "$1" ]; then
+    echo "Létező reguláris fájl"
+  else
+    echo "Nincs ilyen fájl"
+  fi
+
+Ciklus:
+  for f in *.txt; do
+    echo "$f"
+  done
+
+Kilépési kód:
+  echo $?
+0 általában sikeres futás, nem nulla hibát/eltérő állapotot jelez.
+A pontos feladatkimenethez a script teljes forrása és a bemeneti állapot kell.

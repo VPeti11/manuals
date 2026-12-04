@@ -1,0 +1,13 @@
+APT FORRÁSOK – PÉLDA ÉS MEGJEGYZÉS
+
+A tárolók beállításai a rendszer verziójától függően az
+/etc/apt/sources.list vagy az /etc/apt/sources.list.d/ alatt lehetnek.
+
+Frissítés:
+sudo apt update
+
+Telepítés:
+sudo apt install csomagnév
+
+A tárolósorok disztribúció- és kiadásfüggők; ne másolj be vakon
+más Ubuntu/Debian kiadáshoz tartozó tárolóbeállítást.

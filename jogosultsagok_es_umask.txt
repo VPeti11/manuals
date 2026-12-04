@@ -1,0 +1,32 @@
+2. JOGOSULTSÁGOK ÉS UMASK
+
+A jogosultságok három alanyra vonatkoznak:
+u = tulajdonos, g = csoport, o = mindenki más.
+r = olvasás (4), w = írás (2), x = végrehajtás/keresés (1).
+
+Példa:
+  ls -l fajl
+  chmod 640 fajl
+  chmod u+x script.sh
+  chmod -R 755 konyvtar
+  chown anna:users fajl
+  chgrp users fajl
+
+Numerikus mód:
+  7 = rwx, 6 = rw-, 5 = r-x, 4 = r--,
+  3 = -wx, 2 = -w-, 1 = --x, 0 = ---.
+A 754 jelentése: tulajdonos rwx, csoport r-x, mások r--.
+
+Könyvtárnál az x a belépést/név szerinti elérést teszi lehetővé.
+Fájl törlését jellemzően a szülőkönyvtár írási és keresési joga szabályozza,
+nem önmagában a fájl írási joga.
+
+Speciális bitek:
+  setuid: 4xxx; setgid: 2xxx; sticky: 1xxx.
+A /usr/bin/passwd gyakori módja 4755: setuid + rwxr-xr-x.
+A pontos helyi jogosultságot mindig az ls -l vagy stat mutatja.
+
+umask:
+  umask
+  umask 022
+Az umask a létrehozáskor kiosztható jogosultságokból von le biteket.

@@ -1,0 +1,9 @@
+GPG / GNUPG – OPCIONÁLIS KONFIGURÁCIÓ
+Fájl: ~/.gnupg/gpg.conf
+Példa:
+    armor
+    keyid-format 0xlong
+    personal-digest-preferences SHA512
+A GPG-nek nem kötelező külön konfigurációs fájl. A ~/.gnupg könyvtár
+jogosultsága legyen privát: chmod 700 ~/.gnupg. Privát kulcsot/jelszót
+ne írj ebbe a fájlba.

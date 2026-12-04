@@ -1,0 +1,14 @@
+VI/VIM – FELHASZNÁLÓI KONFIGURÁCIÓ
+Vim konfigurációs fájl: ~/.vimrc
+Példa:
+    set number
+    set showmatch
+    set ruler
+    set tabstop=4
+    set shiftwidth=4
+    set expandtab
+    set autoindent
+    set ignorecase
+    set smartcase
+    syntax on
+A minimális vi nem feltétlenül támogat minden Vim opciót.

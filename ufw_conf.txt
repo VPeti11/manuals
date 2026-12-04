@@ -1,0 +1,9 @@
+UFW – TŰZFAL SZABÁLYMINTA
+Az UFW szabályait elsősorban a ufw paranccsal kezeld:
+    sudo ufw default deny incoming
+    sudo ufw default allow outgoing
+    sudo ufw allow OpenSSH
+    sudo ufw enable
+Állapot:
+    sudo ufw status verbose
+Távoli szerveren előbb engedélyezd az SSH-t, csak utána aktiváld a tűzfalat.

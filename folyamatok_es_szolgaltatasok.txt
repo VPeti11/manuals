@@ -1,0 +1,22 @@
+15. FOLYAMATOK ÉS SZOLGÁLTATÁSOK
+
+  ps aux
+  top
+  pgrep név
+  kill PID
+  kill -TERM PID
+  kill -KILL PID
+  jobs
+  bg
+  fg
+
+systemd:
+  systemctl status szolgaltatas
+  sudo systemctl start szolgaltatas
+  sudo systemctl stop szolgaltatas
+  sudo systemctl restart szolgaltatas
+  sudo systemctl enable szolgaltatas
+  sudo systemctl disable szolgaltatas
+
+A TERM rendezett leállítást kér; a KILL nem fogható el, végső eszköz.
+Az enable az automatikus indulást állítja, nem feltétlenül indítja el most.

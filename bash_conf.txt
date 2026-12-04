@@ -1,0 +1,13 @@
+BASH KONFIGURÁCIÓS MINTA – ~/.bashrc
+
+# Hasznos aliasok
+alias ll='ls -alF'
+alias la='ls -A'
+alias l='ls -CF'
+
+# Színes grep
+alias grep='grep --color=auto'
+
+# Parancselőzmény
+HISTSIZE=2000
+HISTFILESIZE=4000

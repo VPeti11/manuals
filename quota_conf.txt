@@ -1,0 +1,7 @@
+QUOTA – KONFIGURÁCIÓS MINTA
+A fájlrendszer csatolási opciói az /etc/fstab fájlban:
+    UUID=<valodi-UUID> /home ext4 defaults,usrquota,grpquota 0 2
+A felhasználói limitek eszközökkel állíthatók:
+    sudo edquota -u <felhasznalonev>
+    sudo setquota -u <felhasznalonev> 102400 122880 0 0 /home
+UUID és limitek helykitöltők/példák. Fstab módosítás előtt készíts mentést.

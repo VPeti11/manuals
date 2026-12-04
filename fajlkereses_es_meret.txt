@@ -1,0 +1,22 @@
+1. FÁJLKERESÉS ÉS FÁJLMÉRET
+
+find alapforma:
+  find KÖNYVTÁR FELTÉTEL
+
+Példák:
+  find . -name "jegyzet.txt"       # név szerinti keresés
+  find /etc -type f                # csak reguláris fájlok
+  find . -type d                   # csak könyvtárak
+  find . -type f -size +10M        # 10 MiB-nál nagyobb fájlok
+  find . -type f -size -100k       # 100 KiB-nál kisebbek
+  find . -mtime -7                 # az elmúlt 7 napban módosított
+  find . -user anna                # adott tulajdonos fájljai
+
+Méret megjelenítése:
+  ls -lh fajl
+  du -h fajl
+  du -sh konyvtar
+  stat fajl
+
+A find -size egységei: c = bájt, k = KiB, M = MiB, G = GiB.
+A +N nagyobbat, a -N kisebbet, az N pontosan N körüli egységű méretet jelent.

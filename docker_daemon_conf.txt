@@ -1,0 +1,14 @@
+DOCKER DAEMON KONFIGURÁCIÓS MINTA
+
+Példa /etc/docker/daemon.json fájlra:
+{
+  "log-driver": "json-file",
+  "log-opts": {
+    "max-size": "10m",
+    "max-file": "3"
+  }
+}
+
+A módosítás után a Docker szolgáltatás újraindítása szükséges lehet:
+sudo systemctl restart docker
+Éles rendszeren módosítás előtt készíts biztonsági másolatot.

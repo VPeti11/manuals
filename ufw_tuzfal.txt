@@ -1,0 +1,37 @@
+UFW – EGYSZERŰ LINUX TŰZFAL
+============================
+Telepítés:
+    sudo apt update
+    sudo apt install ufw
+Állapot:
+    sudo ufw status verbose
+
+Alapértelmezés:
+    sudo ufw default deny incoming
+    sudo ufw default allow outgoing
+
+FONTOS: távoli szerveren a tűzfal bekapcsolása ELŐTT engedélyezd az SSH-t:
+    sudo ufw allow OpenSSH
+Másik SSH port például:
+    sudo ufw allow 2222/tcp
+
+Bekapcsolás:
+    sudo ufw enable
+
+HTTP/HTTPS engedélyezése:
+    sudo ufw allow 80/tcp
+    sudo ufw allow 443/tcp
+Adott IP engedélyezése SSH-ra:
+    sudo ufw allow from 192.0.2.10 to any port 22 proto tcp
+
+Szabályok listázása és törlése:
+    sudo ufw status numbered
+    sudo ufw delete 2
+A 2 csak példa, a saját listából válaszd ki a megfelelő sorszámot.
+
+Kikapcsolás:
+    sudo ufw disable
+
+Csak a szükséges portokat nyisd meg. A tűzfal nem helyettesíti a rendszeres
+frissítést és a szolgáltatások biztonságos konfigurálását.
+Forrás: https://linuxize.com/post/how-to-setup-a-firewall-with-ufw-on-debian-10/

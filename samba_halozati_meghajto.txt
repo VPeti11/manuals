@@ -1,0 +1,40 @@
+SAMBA / SMB HÁLÓZATI MEGOSZTÁS CSATOLÁSA
+=========================================
+SMB/CIFS megosztás Linux alatt könyvtárként csatolható.
+
+Telepítés:
+    sudo apt update
+    sudo apt install cifs-utils
+Csatolási pont:
+    sudo mkdir -p /mnt/megosztas
+
+Ideiglenes csatolás:
+    sudo mount -t cifs //SZERVER/MEGOSZTAS /mnt/megosztas -o username=FELHASZNALO,vers=3.0
+A hitelesítésnél add meg a jelszót. A szerver, megosztás és felhasználó
+helyére a saját adatokat írd.
+
+Ellenőrzés:
+    findmnt /mnt/megosztas
+    df -hT /mnt/megosztas
+    ls -la /mnt/megosztas
+Leválasztás:
+    sudo umount /mnt/megosztas
+
+Biztonságos hitelesítési fájl /root/.smbcredentials:
+    username=FELHASZNALO
+    password=JELSZO
+Jogosultság:
+    sudo chmod 600 /root/.smbcredentials
+
+Csatolás hitelesítési fájllal:
+    sudo mount -t cifs //SZERVER/MEGOSZTAS /mnt/megosztas -o credentials=/root/.smbcredentials,vers=3.0
+
+Automatikus csatolás /etc/fstab fájlban:
+    //SZERVER/MEGOSZTAS /mnt/megosztas cifs credentials=/root/.smbcredentials,vers=3.0,_netdev,nofail 0 0
+Teszt:
+    sudo mount -a
+
+Ne tárold a jelszót közvetlenül az fstab fájlban. A régi SMB-verziókat
+kerüld, a szerver által támogatott biztonságos verziót használd.
+Forrás: https://tecadmin.net/mounting-samba-share-on-ubuntu/
+Kézikönyv: man mount.cifs

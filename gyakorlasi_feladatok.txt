@@ -1,0 +1,40 @@
+18. GYAKORLÓFELADATOK
+
+1. Keress meg minden .conf fájlt az /etc alatt:
+   find /etc -type f -name '*.conf'
+
+2. Listázd a 5 MiB-nál nagyobb fájlokat az aktuális könyvtárban:
+   find . -type f -size +5M
+
+3. Állíts be 754 jogosultságot egy scriptre:
+   chmod 754 script.sh
+
+4. Mutasd meg egy felhasználó csoportjait:
+   id felhasznalo
+
+5. Nézd meg a jelszólejárati adatokat:
+   sudo chage -l felhasznalo
+
+6. Hozz létre szimbolikus linket:
+   ln -s /etc/hosts hosts-link
+
+7. Keresd a pontos Linux sort:
+   grep '^Linux$' fajl.txt
+
+8. Készíts tömörítés nélküli tar archívumot:
+   tar -cvf mentés.tar konyvtar/
+
+9. Töltsd fel a commitokat a távoli Git-repóba:
+   git push
+
+10. Futtasd a hello-world Docker image-et:
+    docker container run hello-world
+
+11. Listázd a figyelő TCP/UDP portokat:
+    ss -tuln
+
+12. Mutasd meg a kernel verzióját:
+    uname -r
+
+Önellenőrzés: minden parancsnál tudd megmagyarázni a kapcsolók jelentését,
+a szükséges jogosultságot és a parancs várható hatását.

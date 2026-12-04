@@ -1,0 +1,11 @@
+17. LINUX ALAPFOGALMAK ÉS LICENCEK
+
+A Linux kernel szabad szoftver, a GPLv2 licenc feltételei alatt érhető el.
+A Linux kernelt Linus Torvalds indította el 1991-ben.
+A Git verziókezelő rendszert Linus Torvalds készítette 2005-ben.
+
+A kernel az operációs rendszer magja: kezeli többek között a folyamatokat,
+memóriát, eszközöket és rendszerhívásokat.
+A shell parancsértelmező; például bash vagy sh.
+A disztribúció a kernelt, rendszereszközöket, csomagkezelőt és alkalmazásokat
+együtt szállító rendszer.

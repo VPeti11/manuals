@@ -1,0 +1,50 @@
+DOCKER – KONTÉNERIZÁCIÓ ALAPJAI
+=================================
+Az image alkalmazáskörnyezetet tartalmazó sablon; a konténer ennek futó
+példánya. A Docker a gazdarendszer kernelét használja, nem teljes virtuális gép.
+
+Telepítés: kövesd a Debian verziódhoz tartozó hivatalos útmutatót:
+https://docs.docker.com/engine/install/debian/
+
+Alap parancsok:
+    docker --version
+    sudo systemctl status docker
+    sudo docker info
+
+Image letöltése és futtatása:
+    sudo docker pull hello-world
+    sudo docker run hello-world
+
+Interaktív Ubuntu konténer:
+    sudo docker run -it --rm ubuntu:latest bash
+Kilépés: exit. A --rm kilépéskor törli a konténert.
+
+Konténerek:
+    sudo docker ps
+    sudo docker ps -a
+Image-ek:
+    sudo docker images
+Napló:
+    sudo docker logs KONTAINER_ID
+Leállítás és törlés:
+    sudo docker stop KONTAINER_ID
+    sudo docker rm KONTAINER_ID
+Image törlése:
+    sudo docker rmi IMAGE_NEV
+
+Webszerver porttovábbítással:
+    sudo docker run -d --name web -p 8080:80 nginx
+A host 8080-as portja a konténer 80-as portjára irányít. Böngésző:
+http://localhost:8080
+Leállítás:
+    sudo docker stop web
+    sudo docker rm web
+
+Dockerfile könyvtárában saját image:
+    sudo docker build -t sajat-app:1.0 .
+    sudo docker run --rm sajat-app:1.0
+
+Biztonság: ismeretlen image-et ellenőrizz, titkot ne építs image-be, ne
+használj szükségtelen privileged módot. A docker csoport tagsága root
+szintű jogosultságot jelenthet.
+Forrás: https://docs.docker.com/get-started/

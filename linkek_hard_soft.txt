@@ -1,0 +1,19 @@
+5. HARD LINK ÉS SZIMBOLIKUS LINK
+
+Hard link:
+  ln eredeti.txt masolat-nev
+A hard link ugyanarra az inode-ra mutat. Az eredeti név törlése után az adat
+a másik néven továbbra is elérhető. Általában nem léphet át fájlrendszerek
+között, és könyvtárra rendszerint nem hozható létre.
+
+Szimbolikus link:
+  ln -s /eleresi/ut/eredeti.txt rovidnev
+A symlink egy útvonalat tárol. Törötté válhat, ha a cél eltűnik.
+Másik fájlrendszerre is mutathat.
+
+Ellenőrzés:
+  ls -li
+  stat fajl
+  readlink rovidnev
+
+Azonos inode-szám: hard linkekre utalhat ugyanazon fájlrendszeren.

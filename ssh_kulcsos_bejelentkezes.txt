@@ -1,0 +1,36 @@
+SSH KULCSALAPÚ TÁVOLI BEJELENTKEZÉS
+====================================
+Az SSH titkosított kapcsolatot biztosít. Kulcsos hitelesítésnél a kliens
+privát kulcsa helyben marad, a nyilvános kulcs a szerverre kerül.
+
+Kliensen kulcspár:
+    ssh-keygen -t ed25519 -C "sajat-gep"
+A privát kulcs: ~/.ssh/id_ed25519; nyilvános: ~/.ssh/id_ed25519.pub.
+A privát kulcsot soha ne másold át másik felhasználónak.
+
+Nyilvános kulcs másolása:
+    ssh-copy-id felhasznalo@szerver-ip
+Belépés:
+    ssh felhasznalo@szerver-ip
+Egyedi kulcs/port:
+    ssh -i ~/.ssh/id_ed25519 -p 22 felhasznalo@szerver-ip
+
+Jogosultságok:
+    chmod 700 ~/.ssh
+    chmod 600 ~/.ssh/authorized_keys
+
+SSH szerver telepítése:
+    sudo apt install openssh-server
+    sudo systemctl enable --now ssh
+
+Szerver oldali /etc/ssh/sshd_config releváns sorai:
+    PubkeyAuthentication yes
+    PasswordAuthentication no
+A jelszavas belépést csak akkor tiltsd le, ha a kulcsos belépést új
+terminálból már sikeresen tesztelted, és van alternatív konzol-hozzáférés.
+Ellenőrzés és újratöltés:
+    sudo sshd -t
+    sudo systemctl reload ssh
+
+Forrás: https://www.digitalocean.com/community/tutorials/how-to-configure-ssh-key-based-authentication-on-a-linux-server
+Kézikönyv: man ssh, man ssh-keygen, man sshd_config

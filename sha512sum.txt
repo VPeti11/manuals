@@ -1,0 +1,33 @@
+ÁLLOMÁNYOK SÉRTETLENSÉGE – SHA512SUM
+=====================================
+A sha512sum SHA-512 hashértéket számol (512 bit, 128 hexadecimális karakter).
+A fájl megváltozása esetén a hash nagy valószínűséggel megváltozik.
+
+Hash készítése:
+    sha512sum dokumentum.pdf
+Több fájl:
+    sha512sum *.txt
+Hashlista mentése:
+    sha512sum dokumentum.pdf > dokumentum.sha512
+Ellenőrzés:
+    sha512sum -c dokumentum.sha512
+Siker esetén a kimenet például: dokumentum.pdf: OK
+
+Több fájl ellenőrzése:
+    sha512sum file1 file2 file3 > hashes.sha512
+    sha512sum -c hashes.sha512
+
+Szöveg hash-elése:
+    printf '%s' 'teszt' | sha512sum
+
+Hasznos opciók:
+    -c, --check  korábban elmentett hash-ek ellenőrzése
+    -b           bináris mód
+    --quiet      sikeres fájloknál nem írja ki az OK-t
+    --status     csak a kilépési kód jelzi az eredményt
+
+A hash nem titkosítás és nem digitális aláírás. Ha valaki a fájlt és a hashlistát
+is módosíthatja, az ellenőrzés megtéveszthető. A hashértéket megbízható,
+külön csatornán kapd, vagy digitális aláírással védd.
+Kézikönyv: man sha512sum
+Forrás: https://www.man7.org/linux/man-pages/man1/sha512sum.1.html

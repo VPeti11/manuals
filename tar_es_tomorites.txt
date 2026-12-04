@@ -1,0 +1,22 @@
+9. TAR ÉS TÖMÖRÍTÉS
+
+Tömörítés nélküli tar archívum:
+  tar -cvf archivum.tar konyvtar/
+Kibontás:
+  tar -xvf archivum.tar
+
+Listázás:
+  tar -tvf archivum.tar
+
+Gzip:
+  tar -czvf archivum.tar.gz konyvtar/
+  tar -xzvf archivum.tar.gz
+
+Xz:
+  tar -cJvf archivum.tar.xz konyvtar/
+  tar -xJvf archivum.tar.xz
+
+Kapcsolók:
+  c = létrehozás, x = kibontás, t = tartalom listázása,
+  v = részletes kimenet, f = archívumfájl, z = gzip, J = xz.
+A puszta .tar archívum csomagol, de nem tömörít.

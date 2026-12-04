@@ -1,0 +1,56 @@
+GIT ÉS GITHUB ALAPOK
+====================
+A Git elosztott verziókezelő: commitokban rögzíti a változásokat. A GitHub
+online Git tárhely és kollaborációs platform.
+
+Telepítés:
+    sudo apt update
+    sudo apt install git
+
+Név/e-mail:
+    git config --global user.name "Sajat Nev"
+    git config --global user.email "sajat@email.hu"
+
+Új projekt:
+    mkdir projekt
+    cd projekt
+    git init
+
+Állapot és változások:
+    git status
+    git diff
+Fájl előkészítése:
+    git add README.md
+Minden módosítás:
+    git add .
+Commit:
+    git commit -m "Elso verzio"
+Napló:
+    git log --oneline
+
+Távoli projekt letöltése:
+    git clone https://github.com/FELHASZNALO/PROJEKT.git
+Távoli repository beállítása:
+    git remote add origin https://github.com/FELHASZNALO/PROJEKT.git
+Feltöltés:
+    git branch -M main
+    git push -u origin main
+Frissítés:
+    git pull
+
+Ágak:
+    git switch -c uj-funkcio
+    git switch main
+    git merge uj-funkcio
+
+Host github.com
+    HostName github.com
+    Port 2996
+    User git
+    IdentityFile ~/.ssh/id_gh
+
+Javasolt munkamenet: git pull, fájlmódosítás, git status/diff, git add,
+git commit, git push. A .gitignore fájlban jelöld a kihagyandó fájlokat.
+Jelszót, privát kulcsot vagy tokent soha ne commitolj.
+
+Források: https://git-scm.com/docs és https://github.com/

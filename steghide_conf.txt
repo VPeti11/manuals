@@ -1,0 +1,6 @@
+STEGHIDE – KONFIGURÁCIÓ
+A steghide-nek nincs kötelező globális konfigurációs fájlja; opcióit a
+parancssorban adod meg:
+    steghide embed -ef titok.txt -cf kep.jpg
+    steghide extract -sf kep.jpg
+A jelszót interaktívan add meg. Érzékeny adatot előbb titkosíts.

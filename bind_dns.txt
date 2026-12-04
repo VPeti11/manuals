@@ -1,0 +1,51 @@
+BIND9 DNS-SZERVER – ALAPOK
+==========================
+A DNS domainneveket IP-címekhez rendel. A BIND9 gyakori DNS-szerver Linuxon.
+
+Telepítés:
+    sudo apt update
+    sudo apt install bind9 bind9-utils dnsutils
+Szolgáltatás:
+    sudo systemctl enable --now bind9
+    sudo systemctl status bind9
+
+Fontos fájlok:
+    /etc/bind/named.conf
+    /etc/bind/named.conf.options
+    /etc/bind/named.conf.local
+    /etc/bind/db.pelda.test
+
+Zóna hozzáadása a named.conf.local fájlhoz:
+    zone "pelda.test" {
+        type primary;
+        file "/etc/bind/db.pelda.test";
+    };
+
+Példa zónafájl:
+    $TTL 86400
+    @ IN SOA ns1.pelda.test. admin.pelda.test. (
+        2026112701 ; serial – módosításkor növeld
+        3600
+        900
+        604800
+        86400 )
+    @ IN NS ns1.pelda.test.
+    ns1 IN A 192.0.2.53
+    www IN A 192.0.2.80
+
+A pelda.test és a dokumentációs IP-k csak minták. A zónafájlban a teljes
+domainnevek végén lévő pont fontos.
+
+Ellenőrzés:
+    sudo named-checkconf
+    sudo named-checkzone pelda.test /etc/bind/db.pelda.test
+Újratöltés:
+    sudo systemctl reload bind9
+Lekérdezés:
+    dig @127.0.0.1 www.pelda.test
+    dig @127.0.0.1 pelda.test SOA
+
+A DNS UDP/53 és TCP/53 portot használhat. A rekurzív lekérdezést csak
+megbízható hálózatnak engedélyezd; ne hozz létre nyílt resolvert.
+Források: https://www.server-world.info/en/note?os=Debian_13&p=dns&f=1
+https://wiki.debian.org/BIND9

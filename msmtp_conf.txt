@@ -1,0 +1,21 @@
+MSMTP – SMTP KLIENS KONFIGURÁCIÓ
+Telepítés: sudo apt install msmtp msmtp-mta
+Felhasználói fájl: ~/.msmtprc
+Példa, a szolgáltatói adatokkal kitöltendő:
+    defaults
+    auth on
+    tls on
+    tls_starttls on
+    logfile ~/.msmtp.log
+
+    account levelezes
+    host smtp.example.com
+    port 587
+    from sajat@example.com
+    user sajat@example.com
+    passwordeval "secret-tool lookup service smtp account sajat@example.com"
+
+    account default : levelezes
+Jogosultság: chmod 600 ~/.msmtprc
+A passwordeval secret-tool beállítást igényel. Ne tárold a valódi jelszót
+olvasható szövegként; a szolgáltató alkalmazásjelszót/OAuth-ot kérhet.

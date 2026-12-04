@@ -1,0 +1,12 @@
+SSH KISZOLGÁLÓ – BIZTONSÁGOSABB ALAPBEÁLLÍTÁSOK MINTA
+
+A /etc/ssh/sshd_config releváns direktívái lehetnek:
+PermitRootLogin no
+PubkeyAuthentication yes
+PasswordAuthentication no
+
+A tényleges beállítás előtt gondoskodj működő kulcsos hozzáférésről,
+és tarts fenn egy aktív adminisztrátori munkamenetet, nehogy kizárd magad.
+Ellenőrzés és újratöltés:
+sudo sshd -t
+sudo systemctl reload ssh

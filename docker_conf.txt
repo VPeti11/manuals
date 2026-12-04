@@ -1,0 +1,12 @@
+DOCKER – DAEMON KONFIGURÁCIÓ
+Opcionális fájl: /etc/docker/daemon.json
+Minimális példa:
+    {
+      "log-driver": "local",
+      "live-restore": true
+    }
+Érvényesítés és újraindítás:
+    sudo dockerd --validate --config-file=/etc/docker/daemon.json
+    sudo systemctl restart docker
+Csak a telepített verzió által támogatott beállítást használd. A Docker
+daemon socket elérése kiemelt jogosultságot jelent.

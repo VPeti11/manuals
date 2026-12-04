@@ -1,0 +1,21 @@
+14. LINUX RENDSZERINFORMÁCIÓK
+
+  uname -a
+  uname -r
+  cat /etc/os-release
+  hostnamectl
+  lsb_release -a
+  uptime
+  free -h
+  df -h
+  lsblk
+  lscpu
+  cat /proc/cpuinfo
+
+A kernel verziója:
+  uname -r
+A disztribúció adatai gyakran az /etc/os-release fájlban találhatók.
+A gcc főverziója:
+  gcc -dumpfullversion -dumpversion
+vagy:
+  gcc --version

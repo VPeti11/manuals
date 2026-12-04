@@ -1,0 +1,24 @@
+E-MAIL KÜLDÉSE TERMINÁLBÓL
+===========================
+A parancssori levélküldéshez mail kliens és működő helyi vagy külső SMTP
+kiszolgáló szükséges. A mail parancs önmagában nem garantálja a kézbesítést.
+
+Telepítés:
+    sudo apt update
+    sudo apt install mailutils
+
+Egyszerű levél:
+    echo "Ez a level szovege." | mail -s "Teszt targy" cimzett@example.com
+Levél fájlból:
+    mail -s "Jelentes" cimzett@example.com < jelentes.txt
+
+Melléklet lehetősége a telepített kliens verziójától függ. mailutils esetén
+ellenőrizd a man mail oldalt; másik megoldás lehet mutt vagy s-nail.
+
+Külső SMTP esetén a szerver gyakran TLS-t és hitelesítést kér. Az msmtp
+SMTP-klienssel konfigurálható; példa az msmtp_conf.txt fájlban. Ne add meg
+a jelszót parancssori argumentumként, és ne tárold olvasható fájlban.
+
+Hiba esetén ellenőrizd az SMTP címet, portot, TLS-t, hitelesítést és a
+helyi levelezőrendszer naplóit. Teszteléshez saját postafiókot használj.
+Forrás: https://www.digitalocean.com/community/tutorials/send-email-linux-command-line
